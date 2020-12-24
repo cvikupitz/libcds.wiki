@@ -1,0 +1,1 @@
+&copy; 2020 [Cole Vikupitz](https://github.com/cvikupitz)

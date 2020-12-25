@@ -20,6 +20,7 @@
 * ArrayList
 * LinkedList
 * Circular List
+* Heap
 * HashMap
 * HashSet
 * TreeMap
@@ -32,6 +33,7 @@
 * Concurrent ArrayList
 * Concurrent LinkedList
 * Concurrent Circular List
+* Concurrent Heap
 * Concurrent HashMap
 * Concurrent HashSet
 * Concurrent TreeMap

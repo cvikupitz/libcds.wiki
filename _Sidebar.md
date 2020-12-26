@@ -1,11 +1,11 @@
 ### Table of Contents
-* Home
-* Installation
+* [Home](https://github.com/cvikupitz/libcds/wiki)
+* [Installation](https://github.com/cvikupitz/libcds/wiki/Installation)
   * Installing
   * Uninstalling
   * Compiling & Linking
   * Running the Test Files
-* Usage
+* [Usage](https://github.com/cvikupitz/libcds/wiki/Usage)
   * Enumerations
     * Booleans
     * Statuses
@@ -13,4 +13,4 @@
   * Destructors
   * Arrays
   * Iterators
-* Patch Notes
+* [Patch Notes](https://github.com/cvikupitz/libcds/wiki/Patch-Notes)

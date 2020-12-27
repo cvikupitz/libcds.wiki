@@ -4,7 +4,6 @@
   * Installing
   * Uninstalling
   * Compiling & Linking
-  * Running the Test Files
 * [Usage](https://github.com/cvikupitz/libcds/wiki/Usage)
   * Enumerations
     * Booleans

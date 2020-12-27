@@ -121,7 +121,7 @@ static void printStatus(BoundedStack *stack) {
 
 ### Arrays
 
-In many of Java's classes, there exists the ```toArray()``` method that returns an array of all the structure's elements in proper ordering. Each of the ADTs in this library also come with this function. The array returned will provide the collection of items in proper ordering in relation to the ADT. For example, a stack's elements are typically access and ordered from the top item down to the bottom item. Therefore, when we call ```toArray()```, we can expect the items in the resulting array to be ordered in the same way. This means that the first index will be the top item in the stack, the second index points to the second from the top, and so forth. Finally, the last index will point to the bottom of the stack. Each ADT's ordering is different, and will result in different orderings for each of their respective ```toArray()``` method. Refer to the header documentation for how the ADT's elements are ordered.
+In many of Java's classes, there exists the ```toArray()``` method that returns an array of all the structure's elements in proper ordering. Each of the ADTs in this library also come with this function. The array returned will provide the collection of items in proper ordering in relation to the ADT. For example, a stack's elements are typically accessed and ordered from the top item down to the bottom item. Therefore, when we call ```toArray()```, we can expect the items in the resulting array to be ordered in the same way. This means that the first index will be the top item in the stack, the second index points to the second from the top, and so forth. Finally, the last index will point to the bottom of the stack. Each ADT's ordering is different, and will result in different orderings for each of their respective ```toArray()``` method. Refer to the header documentation for how the ADT's elements are ordered.
 
 In each of the ```toArray``` methods, the return value is a ```Status``` indicating whether allocation was successful or not. One of the parameters is also an indirect pointer to an ```Array``` struct where the array of items will be loaded. If the method was successful, you should be able to access the array items, but you must ensure you free the array structure and the array when finished. See the example code below:
 
@@ -138,7 +138,7 @@ static void printStack(BoundedStack *stack) {
     if (status == ALLOC_FAILURE) {
         printf("malloc() failed.\n");
         return;
-    } else if (status = STRUCT_EMPTY) {
+    } else if (status == STRUCT_EMPTY) {
         printf("stack is currently empty.\n");
         return;
     }

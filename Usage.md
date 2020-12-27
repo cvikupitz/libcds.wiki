@@ -8,7 +8,7 @@ Defined under the *cds_common.h* header file are some enumerations used in the l
 
 ##### Booleans
 
-The *Boolean* enumeration is used as a return value for operations whose result can be described as true or false (or where the outcome can only be one of two things). The boolean is mostly used for syntactic sugar and can be used to make basic conditionals in C more readable. In basic C, the value 0 is considered false, and !0 is considered true, so the boolean *FALSE* can be used in place of 0, and *TRUE* for !0.
+The ```Boolean``` enumeration is used as a return value for operations whose result can be described as true or false (or where the outcome can only be one of two things). The boolean is mostly used for syntactic sugar and can be used to make basic conditionals in C more readable. In basic C, the value 0 is considered false, and !0 is considered true, so the boolean *FALSE* can be used in place of 0, and *TRUE* for !0.
 
 | Name    | Description                           |
 | ------- | ------------------------------------- |
@@ -17,7 +17,7 @@ The *Boolean* enumeration is used as a return value for operations whose result 
 
 ##### Statuses
 
-For many of the operations, a simple true/false return value may not be enough to describe the result of the operation. For example, if an operation fails, a simple false value won't really describe the reason the operation failed in the first place. The operation could have failed due to a failed ```malloc()``` call, or the caller may have passed an invalid index, or the item could not be found. Therefore, many of the data structure operations return a *Status* enumeration. Each of these statuses and what they represent are listed below:
+For many of the operations, a simple true/false return value may not be enough to describe the result of the operation. For example, if an operation fails, a simple false value won't really describe the reason the operation failed in the first place. The operation could have failed due to a failed ```malloc()``` call, or the caller may have passed an invalid index, or the item could not be found. Therefore, many of the data structure operations return a ```Status``` enumeration. Each of these statuses and what they represent are listed below:
 
 | Name             | Description                                                  |
 | ---------------- | ------------------------------------------------------------ |
@@ -101,6 +101,9 @@ static void clearStack(BoundedStack *stack) {
 Sometimes you may need to know the size of an ADT or if an ADT is currently empty. Every ADT comes with a ```isEmpty()``` and ```size()``` method. Bounded structures will also provide ```isFull()``` and ```capacity()``` methods as well. These methods used by almost every popular data structure implementation are pretty self-explanatory. A ```long``` is returned indicating the size and capacity of your ADTs, and a ```Boolean``` enumeration is returned indicating if the structure is currently empty or full.
 
 ```c
+/*
+ * Returns string representation of the specified boolean.
+ */
 static char *printBoolean(Boolean boolean) {
     return boolean == TRUE ? "TRUE" : "FALSE";
 }
@@ -118,5 +121,104 @@ static void printStatus(BoundedStack *stack) {
 
 ### Arrays
 
+In many of Java's classes, there exists the ```toArray()``` method that returns an array of all the structure's elements in proper ordering. Each of the ADTs in this library also come with this function. The array returned will provide the collection of items in proper ordering in relation to the ADT. For example, a stack's elements are typically access and ordered from the top item down to the bottom item. Therefore, when we call ```toArray()```, we can expect the items in the resulting array to be ordered in the same way. This means that the first index will be the top item in the stack, the second index points to the second from the top, and so forth. Finally, the last index will point to the bottom of the stack. Each ADT's ordering is different, and will result in different orderings for each of their respective ```toArray()``` method. Refer to the header documentation for how the ADT's elements are ordered.
+
+In each of the ```toArray``` methods, the return value is a ```Status``` indicating whether allocation was successful or not. One of the parameters is also an indirect pointer to an ```Array``` struct where the array of items will be loaded. If the method was successful, you should be able to access the array items, but you must ensure you free the array structure and the array when finished. See the example code below:
+
+```c
+/*
+ * Prints the representation of the stack.
+ */
+static void printStack(BoundedStack *stack) {
+    
+    Array *array;
+    Status status = boundedstack_toArray(stack, &array);
+    
+    // Checks for failed statuses
+    if (status == ALLOC_FAILURE) {
+        printf("malloc() failed.\n");
+        return;
+    } else if (status = STRUCT_EMPTY) {
+        printf("stack is currently empty.\n");
+        return;
+    }
+
+    // Loop through array of elements, printing each one
+    long i;
+    for (i = 0L; i < array->len; i++) {
+        printf("%s\n", array->items[i]);
+    }
+
+    // Need to destroy the array when we're done
+    FREE_ARRAY(array);
+}
+```
+
+> :warning: **A warning about arrays**
+>
+>Note that the array itself is a shallow copy of the ADT. This means that any modifications done directly to any of the array items will reflect back into the ADT itself. Directly modifying, nullifying, or anything else on the array items can produce unexpected or disastrous results in your application. Perform at your own risk.
+
 ### Iterators
+
+Along with the ```toArray``` method, there also exists an ```iterator``` method for each ADT. With arrays, you can directly access any of the items you want through an index between 0 and the size minus one. However, with iterators, you are restricted to accessing only the element that the iterator is currently pointing to. Once you are done accessing the iterator's item, you invoke the ```next()``` method to proceed to the next item in the iteration. This process continues until the next call to ```next()``` fails, or the iterator's ```hasNext()``` method returns ```FALSE```. The order of the iterated items will be the exact same as they are in the array generated from the ```toArray()``` method.
+
+An example of iterating over the ```BoundedStack``` items is shown below:
+
+```c
+/*
+ * Prints the representation of the stack.
+ */
+static void printStack(BoundedStack *stack) {
+    
+    Iterator *iter;
+    Status status = boundedstack_iterator(stack, &iter);
+    
+    // Checks for failed statuses
+    if (status == ALLOC_FAILURE) {
+        printf("malloc() failed.\n");
+        return;
+    } else if (status = STRUCT_EMPTY) {
+        printf("stack is currently empty.\n");
+        return;
+    }
+    
+    // Iterate through the items
+    char *item
+    while (iterator_hasNext(iter)) {
+        (void)iterator_next(iter, (void **)&item);
+        printf("%s\n", item);
+    }
+    
+    // Need to destroy iterator when we're done
+    iterator_destroy(iter);
+}
+```
+
+> :information_source: **A note about thread-safe iterators**
+>
+> With thread-safe iterators, there is a possible issue that the ADT could change during the iteration. Therefore, the concurrent iterator obtains an exclusive lock on the ADT after it is constructed, and releases it back once it is destroyed.
+
+### Locking & Unlocking
+
+In each of the thread-safe ADT implementations exists a ```lock()``` and ```unlock()``` function. In cases where one thread may need some exclusive access to the ADT, these function pairs are available to provide this. Since the lock internally held by the concurrent ADTs is a recursive lock, each thread can call ```lock()``` safely, but you should make sure that an equal number of ```unlock()``` invocations are represent so one thread doesn't retain exclusive access.
+
+Check this example shown below:
+
+```c
+static void addItem(BoundedStack *stack, void *item) {
+    
+    // Request exclusive access
+    ts_boundedstack_lock(stack);
+    
+    // Only add the item if not currently full
+    if (ts_boundedstack_isFull(stack)) {
+        printf("Stack is currently full.\n");
+    } else {
+        (void)ts_boundedstack_push(stack, item);
+    }
+
+    // Releases the exclusive lock
+    ts_boundedstack_unlock(stack);
+}
+```
 

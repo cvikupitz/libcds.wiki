@@ -29,7 +29,25 @@ $ make uninstall
 
 ### Compiling & Linking
 
+To compile and link the library together with your own project, you will need to reference the library name *cds* with the compiler's *-l* flag as shown below:
 
+```c
+#include <stdlib.h>
+#include <libcds/stack.h>
 
-### Running the Test Files
+int main() {
+
+    Stack *st;
+    (void)stack_new(&st);
+
+    // do some work here...
+    destroy_stack(st, NULL);
+    return 0;
+}
+```
+
+```c
+$ gcc -c test.c
+$ gcc test.o -o test -lcds
+```
 

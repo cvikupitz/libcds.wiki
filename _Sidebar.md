@@ -15,4 +15,5 @@
   * isEmpty, isFull, size, capacity
   * Arrays
   * Iterators
+  * Locking & Unlocking
 * [Patch Notes](https://github.com/cvikupitz/libcds/wiki/Patch-Notes)

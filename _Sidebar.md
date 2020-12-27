@@ -1,18 +1,18 @@
 ### Table of Contents
 * [Home](https://github.com/cvikupitz/libcds/wiki)
 * [Installation](https://github.com/cvikupitz/libcds/wiki/Installation)
-  * Installing
-  * Uninstalling
-  * Compiling & Linking
+  * [Installing](https://github.com/cvikupitz/libcds/wiki/Installation#installing)
+  * [Uninstalling](https://github.com/cvikupitz/libcds/wiki/Installation#uninstalling)
+  * [Compiling & Linking](https://github.com/cvikupitz/libcds/wiki/Installation#compiling--linking)
 * [Usage](https://github.com/cvikupitz/libcds/wiki/Usage)
-  * Enumerations
-    * Booleans
-    * Statuses
-  * Constructors
-  * Destructors
-  * Clearing
-  * isEmpty, isFull, size, capacity
-  * Arrays
-  * Iterators
-  * Locking & Unlocking
+  * [Enumerations](https://github.com/cvikupitz/libcds/wiki/Usage#enumerations)
+    * [Booleans](https://github.com/cvikupitz/libcds/wiki/Usage#booleans)
+    * [Statuses](https://github.com/cvikupitz/libcds/wiki/Usage#statuses)
+  * [Constructors](https://github.com/cvikupitz/libcds/wiki/Usage#constructors)
+  * [Destructors](https://github.com/cvikupitz/libcds/wiki/Usage#destructors)
+  * [Clearing](https://github.com/cvikupitz/libcds/wiki/Usage#clearing)
+  * [isEmpty, isFull, size, capacity](https://github.com/cvikupitz/libcds/wiki/Usage#isempty-isfull-size-capacity)
+  * [Arrays](https://github.com/cvikupitz/libcds/wiki/Usage#arrays)
+  * [Iterators](https://github.com/cvikupitz/libcds/wiki/Usage#iterators)
+  * [Locking & Unlocking](https://github.com/cvikupitz/libcds/wiki/Usage#locking--unlocking)
 * [Patch Notes](https://github.com/cvikupitz/libcds/wiki/Patch-Notes)

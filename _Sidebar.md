@@ -11,6 +11,8 @@
     * Statuses
   * Constructors
   * Destructors
+  * Clearing
+  * isEmpty, isFull, size, capacity
   * Arrays
   * Iterators
 * [Patch Notes](https://github.com/cvikupitz/libcds/wiki/Patch-Notes)

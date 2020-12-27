@@ -1,8 +1,8 @@
 ##### Dec 26, 2020
 
-* Replaced ```char *``` keys in HashMap & ConcurrentHashMap to ```void *```. Callers must now provide a key comparison, destructor, and hashing function to support generic key types.
-* HashMap test files updated in compliance with the new generic key type.
-* Makefile updated to link the static library when compiling the test files, rather than the shared library.
+* Replaced ```char *``` keys in *HashMap* & *ConcurrentHashMap* to ```void *```. Callers must now provide a key comparison, destructor, and hashing function to support generic key types.
+* *HashMap* test files updated in compliance with the new generic key type.
+* *Makefile* updated to link the static library when compiling the test files, rather than the shared library.
 * Additional options displayed with the ```make help``` command.
 
 ##### Nov 27, 2020

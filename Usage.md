@@ -130,10 +130,10 @@ In each of the ```toArray``` methods, the return value is a ```Status``` indicat
  * Prints the representation of the stack.
  */
 static void printStack(BoundedStack *stack) {
-    
+
     Array *array;
     Status status = boundedstack_toArray(stack, &array);
-    
+
     // Checks for failed statuses
     if (status == ALLOC_FAILURE) {
         printf("malloc() failed.\n");
@@ -169,26 +169,26 @@ An example of iterating over the ```BoundedStack``` items is shown below:
  * Prints the representation of the stack.
  */
 static void printStack(BoundedStack *stack) {
-    
+
     Iterator *iter;
     Status status = boundedstack_iterator(stack, &iter);
-    
+
     // Checks for failed statuses
     if (status == ALLOC_FAILURE) {
         printf("malloc() failed.\n");
         return;
-    } else if (status = STRUCT_EMPTY) {
+    } else if (status == STRUCT_EMPTY) {
         printf("stack is currently empty.\n");
         return;
     }
-    
+
     // Iterate through the items
     char *item
     while (iterator_hasNext(iter)) {
         (void)iterator_next(iter, (void **)&item);
         printf("%s\n", item);
     }
-    
+
     // Need to destroy iterator when we're done
     iterator_destroy(iter);
 }
@@ -206,10 +206,10 @@ Check this example shown below:
 
 ```c
 static void addItem(BoundedStack *stack, void *item) {
-    
+
     // Request exclusive access
     ts_boundedstack_lock(stack);
-    
+
     // Only add the item if not currently full
     if (ts_boundedstack_isFull(stack)) {
         printf("Stack is currently full.\n");
